@@ -1,132 +1,75 @@
-import re
-import os
-from os import environ, getenv
-from Script import script
+# =========================================================
+# 🔐 VERIFICATION & SHORTENER
+# =========================================================
 
-# --- Helper Functions ---
-def is_enabled(value, default):
-    if value.lower() in ["true", "yes", "1", "on"]:
-        return True
-    elif value.lower() in ["false", "no", "0", "off"]:
-        return False
-    return default
+IS_VERIFY = is_enabled(
+    environ.get("IS_VERIFY", "True"),
+    True
+)
+
+# First shortener
+IS_SHORTLINK = is_enabled(
+    environ.get("IS_SHORTLINK", "True"),
+    True
+)
+
+# Second verification / second shortener
+IS_SECOND_VERIFY = is_enabled(
+    environ.get("IS_SECOND_VERIFY", "False"),
+    False
+)
+
+# Verification validity
+# User ek baar verify karega aur current calendar day ke liye verified rahega.
+VERIFY_EXPIRE = int(
+    environ.get("VERIFY_EXPIRE", "60")
+)
 
 # =========================================================
-# 🤖 BOT INFO & CREDENTIALS
+# 🔗 FIRST SHORTENER
 # =========================================================
-SESSION = environ.get('SESSION', 'VoidXDevsBot')
-API_ID = int(environ.get('API_ID', '12000656'))
-API_HASH = environ.get('API_HASH', 'd927c13beaaf5110f2c071273')
-BOT_TOKEN = environ.get('BOT_TOKEN', '70917168:AAF8TzmnNYW721xIUUuseLU41xa5bRA')
 
-# Admin Settings
-ADMINS = [int(x) for x in environ.get('ADMINS', '5977931010').split()]
-OWNER_USERNAME = environ.get("OWNER_USERNAME", 'VoidXDevs')
+SHORTLINK_URL = environ.get(
+    "SHORTLINK_URL",
+    "mdiskshortner.link"
+)
 
-# =========================================================
-# 🗄️ DATABASE CONNECTION
-# =========================================================
-DB_URL = environ.get('DATABASE_URI', "mongodb+srv://teshsjsg1:axxxxtz@testing.kwuyhwka.mongodb.net/?appName=testing")
-DB_NAME = environ.get('DATABASE_NAME', "DDL_Bot")
+SHORTLINK_API = environ.get(
+    "SHORTLINK_API",
+    "96a3c0e8ae1b1abd429906762e38a40d3f2ec56c"
+)
 
 # =========================================================
-# 📢 CHANNELS & LOGS
+# 🔗 SECOND SHORTENER
 # =========================================================
-# Mandatory Channels
-BIN_CHANNEL = int(environ.get("BIN_CHANNEL", '-1002686058050'))
-LOG_CHANNEL = int(environ.get("LOG_CHANNEL", '-1002686058050'))
 
-# Feature Specific Logs
-PREMIUM_LOGS = int(environ.get("PREMIUM_LOGS", '-1002686058050'))
-VERIFIED_LOG = int(environ.get('VERIFIED_LOG', '-1002686058050'))
-SUPPORT_GROUP = int(environ.get("SUPPORT_GROUP", "-1002686058050"))
+SHORTLINK_WEBSITE2 = environ.get(
+    "SHORTENER_WEBSITE2",
+    ""
+)
 
-# Auth Channels (Disabled / Empty)
-auth_channel_str = environ.get("AUTH_CHANNEL", "")
-AUTH_CHANNEL = [int(x) for x in auth_channel_str.split()] if auth_channel_str else []
+SHORTLINK_API2 = environ.get(
+    "SHORTENER_API2",
+    ""
+)
 
 # =========================================================
-# 🔗 LINKS & URLS (VoidXDevs Branding)
+# 📅 DAILY VERIFICATION / FILE LIMIT
 # =========================================================
-CHANNEL = environ.get('CHANNEL', 'https://t.me/VoidXDevs')
-SUPPORT = environ.get('SUPPORT', 'https://t.me/VoidXDevs')
-TUTORIAL_LINK_1 = environ.get('TUTORIAL_LINK_1', 'https://t.me/VoidXDevs')
-TUTORIAL_LINK_2 = environ.get('TUTORIAL_LINK_2', 'https://t.me/VoidXDevs')
 
-# =========================================================
-# 🔐 VERIFICATION & SHORTENER (OFF/DISABLED)
-# =========================================================
-IS_VERIFY = is_enabled(environ.get("IS_VERIFY", "True"), True)
-IS_SECOND_VERIFY = is_enabled(environ.get("IS_SECOND_VERIFY", "False"), False)
-IS_SHORTLINK = is_enabled(environ.get('IS_SHORTLINK', "True"), True)
+# Ek calendar day mein free user maximum 5 files unlock kar sakta hai.
+DAILY_FREE_LIMIT = int(
+    environ.get("DAILY_FREE_LIMIT", "5")
+)
 
-# Verification Config
-VERIFY_EXPIRE = int(environ.get('VERIFY_EXPIRE', 60))
-SHORTLINK_URL = environ.get('SHORTLINK_URL', 'mdiskshortner.link')
-SHORTLINK_API = environ.get('SHORTLINK_API', '96a3c0e8ae1b1abd429906762e38a40d3f2ec56c')
+# Shortlink generate hone ke baad minimum 40 sec
+# ke andar deep-link open hua to bypass attempt maana jayega.
+SHORTLINK_MIN_WAIT = int(
+    environ.get("SHORTLINK_MIN_WAIT", "40")
+)
 
-# Second Verification Config
-SHORTLINK_WEBSITE2 = environ.get("SHORTENER_WEBSITE2", "")
-SHORTLINK_API2 = environ.get("SHORTENER_API2", "")
-
-# =========================================================
-# ⚙️ SETTINGS & LIMITS
-# =========================================================
-FSUB = is_enabled(environ.get("FSUB", "False"), False)
-ENABLE_LIMIT = is_enabled(environ.get("ENABLE_LIMIT", "True"), True)
-MAINTENANCE_MODE = is_enabled(environ.get("MAINTENANCE_MODE", "False"), False)
-
-# Time & Rate Limits
-TIMEZONE = environ.get("TIMEZONE", "Asia/Kolkata")
-PING_INTERVAL = int(environ.get("PING_INTERVAL", "1200"))
-SLEEP_THRESHOLD = int(getenv('SLEEP_THRESHOLD', '60'))
-RATE_LIMIT_TIMEOUT = int(environ.get("RATE_LIMIT_TIMEOUT", "600"))
-
-# File Limits
-MAX_FILES = int(environ.get("MAX_FILES", "1"))
-BATCH_LIMIT = int(environ.get('BATCH_LIMIT', 60))
-
-# =========================================================
-# 🖼️ MEDIA & CAPTIONS
-# =========================================================
-QR_CODE = environ.get('QR_CODE', 'https://graph.org/file/6afb4093d5ec5c4176979.jpg')
-VERIFY_IMG = environ.get("VERIFY_IMG", "https://graph.org/file/1669ab9af68eaa62c3ca4.jpg")
-AUTH_PICS = environ.get('AUTH_PICS', '')
-PICS = environ.get('PICS', 'https://raw.githubusercontent.com/DevXShiva/Save-Restricted-Bot/refs/heads/main/logo.png')
-FILE_PIC = environ.get('FILE_PIC', 'https://raw.githubusercontent.com/DevXShiva/Save-Restricted-Bot/refs/heads/main/logo.png')
-
-FILE_CAPTION = environ.get('FILE_CAPTION', script.CAPTION)
-
-# =========================================================
-# 🌐 SERVER & APP CONFIG
-# =========================================================
-WORKERS = int(getenv('WORKERS', '4'))
-MULTI_CLIENT = False
-name = str(environ.get('name', 'voidxdevs'))
-
-# Heroku & Port Config
-if 'DYNO' in environ:
-    ON_HEROKU = True
-    APP_NAME = str(getenv('APP_NAME'))
-else:
-    ON_HEROKU = False
-    APP_NAME = None
-
-PORT = int(getenv('PORT', '2626'))
-NO_PORT = is_enabled(getenv("NO_PORT", "False"), False)
-HAS_SSL = is_enabled(getenv("HAS_SSL", "False"), False)
-BIND_ADDRESS = getenv("WEB_SERVER_BIND_ADDRESS", "127.0.0.1")
-
-# URL Generation
-custom_url = environ.get("URL")
-if custom_url:
-    URL = custom_url
-else:
-    FQDN = getenv("FQDN", BIND_ADDRESS)
-    PROTOCOL = "https" if HAS_SSL else "http"
-    PORT_SEGMENT = "" if NO_PORT else f":{PORT}"
-    URL = f"{PROTOCOL}://{FQDN}{PORT_SEGMENT}/"
-
-# Default fallback
-if not URL or URL == "/":
-    URL = "https://forward-jolyn-vnnmbs-62200c9e.koyeb.app/"
+# Temporary verification/deep-link records ko cleanup
+# karne ke liye retention time.
+VERIFICATION_CLEANUP_SECONDS = int(
+    environ.get("VERIFICATION_CLEANUP_SECONDS", "3600")
+)
