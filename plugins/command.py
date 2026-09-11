@@ -32,7 +32,7 @@ async def start(client, message):
         argument = message.command[1]
     else:
         argument = None
-    if argument and argument.startswith('avbotz'):
+    if argument and (argument.startswith('voidx') or argument.startswith('avbotz')):
         await verify_user_on_start(client, message)
         return
     is_referral = argument and argument.startswith("reff_")
