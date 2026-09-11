@@ -27,19 +27,19 @@ OWNER_USERNAME = environ.get("OWNER_USERNAME", 'VoidXDevs')
 # 🗄️ DATABASE CONNECTION
 # =========================================================
 DB_URL = environ.get('DATABASE_URI', "mongodb+srv://teshsjsg1:axxxxtz@testing.kwuyhwka.mongodb.net/?appName=testing")
-DB_NAME = environ.get('DATABASE_NAME', "testing")
+DB_NAME = environ.get('DATABASE_NAME', "DDL_Bot")
 
 # =========================================================
 # 📢 CHANNELS & LOGS
 # =========================================================
 # Mandatory Channels
-BIN_CHANNEL = int(environ.get("BIN_CHANNEL", '-1002114619001'))
-LOG_CHANNEL = int(environ.get("LOG_CHANNEL", '-1002114619001'))
+BIN_CHANNEL = int(environ.get("BIN_CHANNEL", '-1002686058050'))
+LOG_CHANNEL = int(environ.get("LOG_CHANNEL", '-1002686058050'))
 
 # Feature Specific Logs
-PREMIUM_LOGS = int(environ.get("PREMIUM_LOGS", '-1002114619001'))
-VERIFIED_LOG = int(environ.get('VERIFIED_LOG', '-1002114619001'))
-SUPPORT_GROUP = int(environ.get("SUPPORT_GROUP", "-1002114619001"))
+PREMIUM_LOGS = int(environ.get("PREMIUM_LOGS", '-1002686058050'))
+VERIFIED_LOG = int(environ.get('VERIFIED_LOG', '-1002686058050'))
+SUPPORT_GROUP = int(environ.get("SUPPORT_GROUP", "-1002686058050"))
 
 # Auth Channels (Disabled / Empty)
 auth_channel_str = environ.get("AUTH_CHANNEL", "")
