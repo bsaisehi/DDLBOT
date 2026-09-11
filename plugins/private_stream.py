@@ -28,8 +28,8 @@ async def private_receive_handler(c: Client, m: Message):
     is_banned = await db.is_user_blocked(user_id)
     if is_banned:
         await m.reply(
-            "🚫 **Yᴏᴜ ᴀʀᴇ ʙᴀɴɴᴇᴅ ғʀᴏᴍ ᴜꜱɪɴɢ ᴛʜɪꜱ ʙᴏᴛ.**\n\n"
-            "🔄 **Cᴏɴᴛᴀᴄᴛ ᴀᴅᴍɪɴ ɪғ ʏᴏᴜ ᴛʜɪɴᴋ ᴛʜɪꜱ ɪꜱ ᴀ ᴍɪꜱᴛᴀᴋᴇ.**\n\n@VoidXDevs_Admin"
+            "🚫 **You are banned from using this bot.**\n\n"
+            "🔄 **Contact admin if you think this is a mistake.**\n\n@VoidXDevs_Admin"
         )
         return
 
@@ -39,14 +39,21 @@ async def private_receive_handler(c: Client, m: Message):
         is_allowed, remaining_time = await is_user_allowed(user_id)
         if not is_allowed:
             await m.reply_text(
-                f"🚫 **ʀᴀᴛᴇ ʟɪᴍɪᴛ ᴇxᴄᴇᴇᴅᴇᴅ!**\n\n"
-                f"⏳ **ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ {remaining_time} ꜱᴇᴄᴏɴᴅꜱ ᴀɴᴅ ᴛʀʏ ᴀɢᴀɪɴ.**",
+                f"🚫 **Rate limit exceeded!**\n\n"
+                f"⏳ **Please wait {remaining_time} seconds and try again.**",
                 quote=True
             )
             return
 
         if IS_VERIFY:
-            verified = await av_x_verification(c, m)
+            try:
+                verified = await av_x_verification(c, m)
+            except Exception as e:
+                await m.reply_text(
+                    f"⚠️ **Verification error. Please try again.**\n\n`{e}`",
+                    quote=True
+                )
+                return
             if not verified:
                 return
 
@@ -54,11 +61,11 @@ async def private_receive_handler(c: Client, m: Message):
 
         if current_count >= DAILY_FREE_LIMIT:
             await m.reply_text(
-                f"🚫 **ᴅᴀɪʟʏ ʟɪᴍɪᴛ ʀᴇᴀᴄʜᴇᴅ!**\n\n"
-                f"📅 **ᴛᴏᴅᴀʏ ʏᴏᴜ ʜᴀᴠᴇ ᴀʟʀᴇᴀᴅʏ ᴜɴʟᴏᴄᴋᴇᴅ "
-                f"{DAILY_FREE_LIMIT} ғɪʟᴇꜱ.**\n\n"
-                f"⏳ **ᴘʟᴇᴀꜱᴇ ᴛʀʏ ᴀɢᴀɪɴ ᴛᴏᴍᴏʀʀᴏᴡ ᴀꜰᴛᴇʀ ᴍɪᴅɴɪɢʜᴛ.**\n\n"
-                f"💎 **ᴏʀ ɢᴇᴛ ᴘʀᴇᴍɪᴜᴍ ꜰᴏʀ ᴜɴʟɪᴍɪᴛᴇᴅ ᴀᴄᴄᴇꜱꜱ.**",
+                f"🚫 **Daily limit reached!**\n\n"
+                f"📅 **Today you have already unlocked "
+                f"{DAILY_FREE_LIMIT} files.**\n\n"
+                f"⏳ **Please try again tomorrow after midnight.**\n\n"
+                f"💎 **Or get Premium for unlimited access.**",
                 quote=True
             )
             return
@@ -98,15 +105,15 @@ async def private_receive_handler(c: Client, m: Message):
             disable_web_page_preview=True,
             reply_markup=InlineKeyboardMarkup([
                 [
-                    InlineKeyboardButton("• ꜱᴛʀᴇᴀᴍ •", url=stream),
-                    InlineKeyboardButton("• ᴅᴏᴡɴʟᴏᴀᴅ •", url=download)
+                    InlineKeyboardButton("• STREAM •", url=stream),
+                    InlineKeyboardButton("• DOWNLOAD •", url=download)
                 ],
                 [
-                    InlineKeyboardButton("• ɢᴇᴛ ꜰɪʟᴇ •", url=file_link),
-                    InlineKeyboardButton("• ᴅᴇʟᴇᴛᴇ ꜰɪʟᴇ •", callback_data=f"deletefile_{forwarded.id}")
+                    InlineKeyboardButton("• GET FILE •", url=file_link),
+                    InlineKeyboardButton("• DELETE FILE •", callback_data=f"deletefile_{forwarded.id}")
                 ],
                 [
-                    InlineKeyboardButton("• ᴄʟᴏꜱᴇ •", callback_data="close_data")
+                    InlineKeyboardButton("• CLOSE •", callback_data="close_data")
                 ]
             ])
         )
