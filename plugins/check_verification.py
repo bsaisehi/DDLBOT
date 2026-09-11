@@ -43,7 +43,7 @@ async def av_x_verification(client, message):
     await db.clear_user_verify_tokens(user_id)
 
     file_id = None
-    if len(message.command) > 1:
+    if getattr(message, "command", None) and len(message.command) > 1:
         file_id = message.command[1]
 
     verify_id = ''.join(
