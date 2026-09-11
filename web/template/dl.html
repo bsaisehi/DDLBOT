@@ -1,84 +1,844 @@
-<!-- Dont Remove My Credit @AV_BOTz_UPDATE -->
+<!-- Template Origin: @AV_BOTz_UPDATE · Rebranded for @VoidXDevs -->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Download your Telegram files with AV Botz."/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Download your files securely with VoidXDevs." />
   <meta property="og:title" content="{{ file_name }}" />
-  <meta property="og:description" content="Secure file download powered by AV Botz" />
+  <meta property="og:description" content="Secure file download powered by VoidXDevs" />
   <meta property="og:url" content="{{ file_url }}" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/Botsthe/DATABASE@main/image/live.png"/>
+  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/Botsthe/DATABASE@main/image/live.png" />
 
-  <title>{{ file_name }} | AV Botz</title>
+  <title>{{ file_name }} | VoidXDevs</title>
+
+  <!-- Favicon: Void infinity mark -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2306060b' stroke='%23a855f7' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23a855f7'/%3E%3C/svg%3E" type="image/svg+xml" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
   <style>
+    /* =========================================================
+       VOIDXDEVS DESIGN SYSTEM — FILE PAGE
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --void-black:      #06060b;
+      --void-deep:       #0c0b14;
+      --void-surface:    #12111c;
+      --void-surface-2:  #1a1828;
+      --void-border:     #262334;
+      --void-border-2:   #35314a;
+
+      --void-accent:     #a855f7;
+      --void-accent-2:   #d946ef;
+      --void-accent-dim: #6d28d9;
+      --void-glow:       rgba(168, 85, 247, 0.35);
+      --void-glow-soft:  rgba(168, 85, 247, 0.12);
+
+      --void-text:       #ece9ff;
+      --void-text-dim:   #908ba6;
+      --void-text-mute:  #625d78;
+
+      --void-telegram:   #229ED9;
+      --void-danger:     #ef4444;
+      --void-success:    #22c55e;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #111;
-      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--void-black);
+      color: var(--void-text);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* ============ BACKGROUND ============ */
+    .void-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .void-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+    }
+
+    .void-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.55;
+      animation: orbFloat 18s ease-in-out infinite;
+    }
+    .void-orb-1 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+      top: -140px; left: -120px;
+    }
+    .void-orb-2 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #6d28d9 0%, transparent 70%);
+      bottom: -200px; right: -160px;
+      animation-delay: -6s;
+    }
+    .void-orb-3 {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, #d946ef 0%, transparent 70%);
+      top: 45%; left: 60%;
+      opacity: 0.22;
+      animation-delay: -12s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    /* ============ CONTAINER ============ */
+    .void-container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============ NAV ============ */
+    .void-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 6, 11, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--void-border);
+    }
+
+    .void-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+    }
+
+    .void-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--void-text);
+    }
+
+    .void-logo-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--void-accent), var(--void-accent-2));
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 0 22px var(--void-glow);
+    }
+
+    .void-logo-mark.small {
+      width: 26px;
+      height: 26px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .void-logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.4px;
+    }
+
+    .void-logo-text em {
+      font-style: normal;
+      color: var(--void-accent);
+    }
+
+    .void-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 40px;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: var(--void-accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.25s var(--ease);
+    }
+
+    .void-nav-cta:hover {
+      background: var(--void-accent);
+      color: #fff;
+      box-shadow: 0 0 24px var(--void-glow);
+    }
+
+    /* ============ MAIN ============ */
+    .void-main {
+      flex: 1;
+      padding: 40px 0 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .void-main .void-container { width: 100%; }
+
+    /* Hero tag */
+    .void-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 40px;
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      color: var(--void-text-dim);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      margin-bottom: 22px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .void-hero-tag .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--void-success);
+      box-shadow: 0 0 10px var(--void-success);
+      animation: blink 1.6s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+
+    /* ============ FILE CARD ============ */
+    .void-filecard {
+      position: relative;
+      background: linear-gradient(150deg, var(--void-surface) 0%, var(--void-deep) 100%);
+      border: 1px solid var(--void-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(168, 85, 247, 0.08),
+        0 30px 70px -30px rgba(0, 0, 0, 0.9),
+        0 0 80px -40px var(--void-glow);
+    }
+
+    .void-filecard::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--void-accent), var(--void-accent-2), var(--void-accent));
+      background-size: 200% 100%;
+      animation: stripMove 4s linear infinite;
+    }
+
+    @keyframes stripMove {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Corner brackets */
+    .void-filecard-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--void-accent);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .void-c-tl { top: 12px; left: 12px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+    .void-c-tr { top: 12px; right: 12px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+    .void-c-bl { bottom: 12px; left: 12px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+    .void-c-br { bottom: 12px; right: 12px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+    /* Header */
+    .void-filecard-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .void-filecard-icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-md);
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: var(--void-accent);
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 0 30px -8px var(--void-glow);
+    }
+
+    .void-filecard-title {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .void-filecard-title .label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--void-text-mute);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .void-filecard-title h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--void-text);
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    /* Meta rows */
+    .void-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .void-meta-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--void-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .void-meta-item .label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--void-text-mute);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .void-meta-item .value {
+      font-size: 0.88rem;
+      color: var(--void-text);
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .void-meta-item .value.accent {
+      color: var(--void-accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+
+    /* Buttons */
+    .void-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 100vh;
-      margin: 0;
+      gap: 10px;
+      padding: 16px 22px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      letter-spacing: 0.2px;
+      position: relative;
+      z-index: 1;
     }
-    .box {
-      background: #1c1c1c;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 0 10px #0ff;
-      text-align: center;
+
+    .void-btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--void-accent), var(--void-accent-dim));
+      color: #fff;
+      border-color: var(--void-accent);
+      box-shadow: 0 12px 34px -12px var(--void-glow);
     }
-    h1 {
+
+    .void-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 46px -12px var(--void-glow);
+      background: linear-gradient(135deg, var(--void-accent-2), var(--void-accent));
+    }
+
+    .void-btn-telegram {
+      background: rgba(34, 158, 217, 0.1);
+      border-color: rgba(34, 158, 217, 0.4);
+      color: var(--void-telegram);
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .void-btn-telegram:hover {
+      background: var(--void-telegram);
+      color: #fff;
+      border-color: var(--void-telegram);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px -10px rgba(34, 158, 217, 0.5);
+    }
+
+    /* ============ FOOTER CARD ============ */
+    .void-footer-card {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--void-surface) 0%, var(--void-deep) 100%);
+      border: 1px solid var(--void-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .void-footer-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--void-accent), var(--void-accent-2));
+    }
+
+    .void-disclaimer {
+      flex: 1;
+      min-width: 200px;
+      font-size: 0.82rem;
+      color: var(--void-text-dim);
+      line-height: 1.55;
+    }
+
+    .void-report-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 40px;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--void-danger);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .void-report-link:hover {
+      background: var(--void-danger);
+      color: #fff;
+      border-color: var(--void-danger);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -8px rgba(239, 68, 68, 0.5);
+    }
+
+    /* ============ JOIN BANNER ============ */
+    .void-join {
+      margin-top: 20px;
+      position: relative;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, rgba(109, 40, 217, 0.06) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+
+    .void-join::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--void-accent), var(--void-accent-2), var(--void-accent));
+      background-size: 200% 100%;
+      animation: stripMove 4s linear infinite;
+    }
+
+    .void-join-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-md);
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: var(--void-accent);
       font-size: 22px;
-      margin-bottom: 10px;
-      color: #00ffff;
+      flex-shrink: 0;
+      box-shadow: 0 0 28px -8px var(--void-glow);
     }
-    p {
-      margin: 5px 0;
-      font-size: 14px;
+
+    .void-join-text {
+      flex: 1;
+      min-width: 200px;
     }
-    .download-btn {
-      margin-top: 15px;
-      background: #00ffff;
-      color: #000;
+
+    .void-join-text h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--void-text);
+      margin-bottom: 4px;
+    }
+
+    .void-join-text p {
+      font-size: 0.82rem;
+      color: var(--void-text-dim);
+      line-height: 1.5;
+    }
+
+    .void-join-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 40px;
+      background: var(--void-accent);
+      color: #fff;
       text-decoration: none;
-      padding: 10px 20px;
-      font-weight: bold;
-      border-radius: 8px;
-      transition: background 0.3s ease;
-      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.25s var(--ease);
+      box-shadow: 0 10px 28px -8px var(--void-glow);
+      white-space: nowrap;
     }
-    .download-btn:hover {
-      background: #00b3b3;
+
+    .void-join-btn:hover {
+      background: var(--void-accent-2);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -8px var(--void-glow);
     }
-    .footer {
-      margin-top: 30px;
-      font-size: 12px;
-      color: #aaa;
+
+    /* ============ FOOTER ============ */
+    .void-footer {
+      border-top: 1px solid var(--void-border);
+      background: rgba(6, 6, 11, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 22px 0;
+      margin-top: auto;
     }
-    .footer a {
-      color: #0ff;
+
+    .void-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--void-text-dim);
+    }
+
+    .void-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: var(--void-text);
+    }
+
+    .void-footer-center .mono {
+      font-size: 0.72rem;
+      color: var(--void-text-mute);
+      letter-spacing: 0.5px;
+    }
+
+    .void-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .void-footer-right a {
+      color: var(--void-accent);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      transition: color 0.2s var(--ease);
+    }
+
+    .void-footer-right a:hover {
+      color: var(--void-accent-2);
+    }
+
+    .void-footer-right small { color: var(--void-text-mute); }
+
+    /* Tiny template credit line */
+    .void-credit {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--void-text-mute);
+      padding: 10px 0 4px;
+      opacity: 0.55;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .void-credit a {
+      color: var(--void-text-mute);
+      text-decoration: none;
+      transition: color 0.2s var(--ease);
+    }
+
+    .void-credit a:hover { color: var(--void-accent); }
+
+    /* ============ ANIMATIONS ============ */
+    .anim-1, .anim-2, .anim-3, .anim-4, .anim-5 {
+      opacity: 0;
+      animation: voidFadeUp 0.7s var(--ease) forwards;
+    }
+    .anim-1 { animation-delay: 0.05s; }
+    .anim-2 { animation-delay: 0.15s; }
+    .anim-3 { animation-delay: 0.25s; }
+    .anim-4 { animation-delay: 0.35s; }
+    .anim-5 { animation-delay: 0.45s; }
+
+    @keyframes voidFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 640px) {
+      .void-nav-cta span { display: none; }
+      .void-nav-cta { padding: 8px 12px; }
+
+      .void-filecard { padding: 24px 20px; }
+      .void-meta { grid-template-columns: 1fr; }
+
+      .void-footer-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .void-report-link {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .void-join {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .void-join-btn { width: 100%; justify-content: center; }
+
+      .void-footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .void-logo-text { font-size: 1rem; }
+      .void-filecard-icon { width: 46px; height: 46px; font-size: 18px; }
+      .void-filecard-title h1 { font-size: 1rem; }
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>{{ file_name }}</h1>
-    <p><strong>Size:</strong> {{ file_size }}</p>
-    <p><strong>Unique ID:</strong> {{ file_unique_id }}</p>
 
-    <a class="download-btn" href="{{ file_url }}" download="{{ file_name }}">⬇ Download File</a>
+  <!-- Background -->
+  <div class="void-bg">
+    <div class="void-grid"></div>
+    <div class="void-orb void-orb-1"></div>
+    <div class="void-orb void-orb-2"></div>
+    <div class="void-orb void-orb-3"></div>
   </div>
 
-  <div class="footer">
-    <p>{{ disclaimer }}</p>
-    <p><a href="{{ report_link }}">Report File</a> | Template by <b>@AV_BOTz_UPDATE</b></p>
-  </div>
+  <!-- NAV -->
+  <header class="void-nav">
+    <div class="void-container void-nav-inner">
+      <a href="https://t.me/VoidXDevs" class="void-logo">
+        <span class="void-logo-mark">
+          <img src="https://raw.githubusercontent.com/DevXShiva/Save-Restricted-Bot/refs/heads/main/logo.png" width="40px" alt="">
+        </span>
+        <span class="void-logo-text">Void<em>X</em>Devs</span>
+      </a>
+      <a href="https://t.me/VoidXDevs" target="_blank" class="void-nav-cta">
+        <i class="fa-brands fa-telegram"></i>
+        <span>Join Channel</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="void-main">
+    <div class="void-container">
+
+      <div class="void-hero-tag anim-1">
+        <span class="dot"></span>
+        <span>Secure File · VoidXDevs</span>
+      </div>
+
+      <!-- FILE CARD -->
+      <section class="void-filecard anim-2">
+        <span class="void-filecard-corner void-c-tl"></span>
+        <span class="void-filecard-corner void-c-tr"></span>
+        <span class="void-filecard-corner void-c-bl"></span>
+        <span class="void-filecard-corner void-c-br"></span>
+
+        <div class="void-filecard-head">
+          <div class="void-filecard-icon">
+            <i class="fa-solid fa-file-arrow-down"></i>
+          </div>
+          <div class="void-filecard-title">
+            <span class="label">Your File</span>
+            <h1>{{ file_name }}</h1>
+          </div>
+        </div>
+
+        <div class="void-meta">
+          <div class="void-meta-item">
+            <span class="label">Size</span>
+            <span class="value">{{ file_size }}</span>
+          </div>
+          <div class="void-meta-item">
+            <span class="label">Unique ID</span>
+            <span class="value accent">{{ file_unique_id }}</span>
+          </div>
+        </div>
+
+        <a class="void-btn void-btn-primary"
+           href="{{ file_url }}"
+           download="{{ file_name }}">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+          <span>Download File</span>
+        </a>
+
+        <a class="void-btn void-btn-telegram"
+           href="https://t.me/VoidXDevs" target="_blank">
+          <i class="fa-brands fa-telegram"></i>
+          <span>Get Updates on Telegram</span>
+        </a>
+      </section>
+
+      <!-- FOOTER CARD (disclaimer + report) -->
+      <section class="void-footer-card anim-3">
+        <p class="void-disclaimer">This website only provides a service to help you play your video online without downloading.
+
+You can report files or videos that contain issues like copyright infringement, adult content, violence, etc.</p>
+        <a href="{{ report_link }}" class="void-report-link">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          Report File
+        </a>
+      </section>
+
+      <!-- JOIN BANNER -->
+      <section class="void-join anim-4">
+        <div class="void-join-icon">
+          <i class="fa-solid fa-satellite-dish"></i>
+        </div>
+        <div class="void-join-text">
+          <h3>Stay in the Void</h3>
+          <p>Latest updates · Early access — all on our Telegram channel.</p>
+        </div>
+        <a href="https://t.me/VoidXDevs" target="_blank" class="void-join-btn">
+          <i class="fa-brands fa-telegram"></i> Join VoidXDevs
+        </a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="void-footer anim-5">
+    <div class="void-container void-footer-inner">
+      <div class="void-footer-left">
+        <span class="void-logo-mark small">
+          <i class="fa-solid fa-infinity"></i>
+        </span>
+        <span>VoidXDevs</span>
+      </div>
+
+      <div class="void-footer-center">
+        <span class="mono"></span>
+      </div>
+
+      <div class="void-footer-right">
+        <a href="https://t.me/VoidXDevs" target="_blank">
+          <i class="fa-brands fa-telegram"></i> @VoidXDevs
+        </a>
+        <small>&copy; 2026</small>
+      </div>
+    </div>
+
+   
+    <div class="void-credit">
+      Developed By · <a href="https://t.me/VoidXDevs" target="_blank">Shiva Chaudhary</a>
+    </div>
+  </footer>
+
 </body>
 </html>
