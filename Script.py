@@ -164,7 +164,7 @@ class script(object):
     ABOUT_TXT = """<b>╔══❰ {} ❱═════❍
 ║╭━━━━━━━━━━━━━━━━━━➣
 ║┣⪼🤖 ᴍʏ ɴᴀᴍᴇ : {}
-║┣⪼👦 ᴅᴇᴠᴇʟᴏᴘᴇʀ : <a href='https://t.me/VoidXDevs'>ᴠᴏɪᴅxᴅᴇᴠs</a>
+║┣⪼👦 ᴅᴇᴠᴇʟᴏᴘᴇʀ : <a href='https://t.me/VoidXAdmin_bot'>ᴠᴏɪᴅxᴅᴇᴠs</a>
 ║┣⪼❣️ ᴜᴘᴅᴀᴛᴇ : <a href='https://t.me/VoidXDevs'>ᴠᴏɪᴅxᴅᴇᴠs</a>
 ║┣⪼⏲️ ʙᴏᴛ ᴜᴘᴛɪᴍᴇ :- {}
 ║┣⪼🗒️ ᴠᴇʀsɪᴏɴ : {} [sᴛᴀʙʟᴇ]
@@ -260,10 +260,10 @@ Get <b>Premium</b> and enjoy:
  🥈 <b>ɢᴏʟᴅ   :</b>  ₹80 / 3 ᴍᴏɴᴛʜs
  🥇 <b>ᴅɪᴀᴍᴏɴᴅ:</b>  ₹260 / 1 ʏᴇᴀʀ
 
-💸 <b>ᴜᴘɪ ɪᴅ:</b> <code>MYupi@sbi.com</code> (ᴛᴀᴘ ᴛᴏ ᴄᴏᴘʏ)
+💸 <b>ᴜᴘɪ ɪᴅ:</b> <code>amit0000@fam</code> (ᴛᴀᴘ ᴛᴏ ᴄᴏᴘʏ)
 
 📸 <i>sᴇɴᴅ ᴘᴀʏᴍᴇɴᴛ sᴄʀᴇᴇɴsʜᴏᴛ ᴛᴏ ᴀᴅᴍɪɴ ꜰᴏʀ ᴀᴄᴛɪᴠᴀᴛɪᴏɴ.</i>
-🏷️ <a href='https://t.me/VoidXDevs'>ᴄʜᴇᴄᴋ ᴘʀᴇᴍɪᴜᴍ ᴘʀᴏᴏꜰs</a>"""
+🏷️ <a href='https://t.me/VoidXAdmin_bot'>ᴄʜᴇᴄᴋ ᴘʀᴇᴍɪᴜᴍ ᴘʀᴏᴏꜰs</a>"""
 
     PREMIUM_TEXT = """<b>👑 <u>ᴠᴏɪᴅxᴅᴇᴠs ᴘʀᴇᴍɪᴜᴍ sᴛᴀᴛᴜs</u></b>
 
