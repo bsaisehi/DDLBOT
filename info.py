@@ -408,7 +408,7 @@ VERIFY_IMG = environ.get(
 
 AUTH_PICS = environ.get(
     "AUTH_PICS",
-    ""
+    "https://i.ibb.co/hFqdGJtk/JOIN-OUR-300x300.png"
 )
 
 PICS = environ.get(
