@@ -219,12 +219,12 @@ IS_SHORTLINK = is_enabled(
 
 SHORTLINK_URL = environ.get(
     "SHORTLINK_URL",
-    "shrtfly.com"
+    "bypass-protection-d4e154efcdf9.herokuapp.com"
 )
 
 SHORTLINK_API = environ.get(
     "SHORTLINK_API",
-    "49dd28a82b218227e44728bbfc643f99"
+    "abp_pkBttn88UKIGPbwTQKzno23OZYE-TnJc"
 )
 
 
