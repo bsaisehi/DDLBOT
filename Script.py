@@ -165,7 +165,7 @@ class script(object):
 ║╭━━━━━━━━━━━━━━━━━━➣
 ║┣⪼🤖 ᴍʏ ɴᴀᴍᴇ : {}
 ║┣⪼👦 ᴅᴇᴠᴇʟᴏᴘᴇʀ : <a href='https://t.me/VoidXDevs'>ᴠᴏɪᴅxᴅᴇᴠs</a>
-║┣⪼❣️ ᴜᴘᴅᴀᴛᴇ : <a href=https://t.me/VoidXDevs>ᴠᴏɪᴅxᴅᴇᴠs</a>
+║┣⪼❣️ ᴜᴘᴅᴀᴛᴇ : <a href='https://t.me/VoidXDevs'>ᴠᴏɪᴅxᴅᴇᴠs</a>
 ║┣⪼⏲️ ʙᴏᴛ ᴜᴘᴛɪᴍᴇ :- {}
 ║┣⪼🗒️ ᴠᴇʀsɪᴏɴ : {} [sᴛᴀʙʟᴇ]
 ║╰━━━━━━━━━━━━━━━➣
@@ -188,15 +188,33 @@ class script(object):
 
 <b>ℹ️ ɴᴏᴛᴇ:</b> <i>ᴛʜɪs ʟɪɴᴋ ᴡɪʟʟ ʀᴇᴍᴀɪɴ ᴀᴄᴛɪᴠᴇ ᴜɴᴛɪʟ ɪᴛ ɪs ᴅᴇʟᴇᴛᴇᴅ.</i>"""
 
-    VERIFICATION_TEXT = """<b>⚠️ <u>ᴀᴄᴄᴇss ᴅᴇɴɪᴇᴅ!</u></b>
+    VERIFICATION_TEXT = """👋 <b>Hey {0}!</b>
 
-<b>ʜᴇʏ {} 👋,</b>
+📌 <b>You are not verified today.</b>
 
-<blockquote>🔒 <b>ʏᴏᴜʀ ꜰʀᴇᴇ ᴛʀɪᴀʟ ʜᴀs ᴇxᴘɪʀᴇᴅ!</b>
-<i>ᴛᴏ ᴄᴏɴᴛɪɴᴜᴇ ᴅᴏᴡɴʟᴏᴀᴅɪɴɢ ᴀɴᴅ sᴛʀᴇᴀᴍɪɴɢ ꜰɪʟᴇs, ʏᴏᴜ ɴᴇᴇᴅ ᴛᴏ ᴄᴏᴍᴘʟᴇᴛᴇ ᴀ <b>1-ᴍɪɴᴜᴛᴇ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ</b>.</i></blockquote>
+To unlock your file links, please complete a quick verification.
 
-🚀 <b>ɪᴛ's ꜰᴀsᴛ & ꜰʀᴇᴇ!</b>
-<i>ᴄʟɪᴄᴋ ᴛʜᴇ ʙᴜᴛᴛᴏɴ ʙᴇʟᴏᴡ ᴛᴏ ᴠᴇʀɪꜰʏ ᴀɴᴅ ɢᴇᴛ ᴜɴʟɪᴍɪᴛᴇᴅ ᴀᴄᴄᴇss ꜰᴏʀ ᴛʜᴇ ɴᴇxᴛ <b>{}</b>.</i>"""
+<b>🔓 After verification, you get:</b>
+  • Free access until <b>midnight (12:00 AM)</b>
+  • No repeated verification today
+  • Full speed download &amp; streaming
+
+<b>⏱ Verify now · Fast &amp; Free</b>
+
+━━━━━━━━━━━━━━━━━━
+
+💎 <b>Want to skip verification completely?</b>
+
+Get <b>Premium</b> and enjoy:
+  • <b>No verification</b> ever
+  • <b>Unlimited</b> file unlocks
+  • <b>Priority</b> download speed
+  • Ad-free experience
+
+👉 Use <code>/plan</code> to see premium plans.
+
+<b>⚠️ Verification {1} · {2}</b>
+"""
 
     SECOND_VERIFICATION_TEXT = """<b>⚠️ <u>ᴀᴄᴄᴇss ʟɪᴍɪᴛᴇᴅ!</u></b>
 
