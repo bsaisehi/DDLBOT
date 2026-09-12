@@ -74,7 +74,7 @@ ADMINS = [
 
 OWNER_USERNAME = environ.get(
     "OWNER_USERNAME",
-    "VoidXDevs"
+    "VoidXAdmin_bot"
 )
 
 
@@ -164,7 +164,7 @@ CHANNEL = environ.get(
 
 SUPPORT = environ.get(
     "SUPPORT",
-    "https://t.me/VoidXDevs"
+    "https://t.me/VoidXAdmin_bot"
 )
 
 TUTORIAL_LINK_1 = environ.get(
