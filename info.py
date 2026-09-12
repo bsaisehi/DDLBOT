@@ -44,18 +44,18 @@ SESSION = environ.get(
 API_ID = int(
     environ.get(
         "API_ID",
-        "12000656"
+        ""
     )
 )
 
 API_HASH = environ.get(
     "API_HASH",
-    "d927c13beaaf5110f2c071273"
+    ""
 )
 
 BOT_TOKEN = environ.get(
     "BOT_TOKEN",
-    "70917168:AAF8TzmnNYW721xIUUuseLU41xa5bRA"
+    ""
 )
 
 
@@ -84,7 +84,7 @@ OWNER_USERNAME = environ.get(
 
 DB_URL = environ.get(
     "DATABASE_URI",
-    "mongodb+srv://teshsjsg1:axxxxtz@testing.kwuyhwka.mongodb.net/?appName=testing"
+    ""
 )
 
 DB_NAME = environ.get(
@@ -100,7 +100,7 @@ DB_NAME = environ.get(
 BIN_CHANNEL = int(
     environ.get(
         "BIN_CHANNEL",
-        "-1002686058050"
+        "-1003830060694"
     )
 )
 
@@ -139,7 +139,7 @@ SUPPORT_GROUP = int(
 
 auth_channel_str = environ.get(
     "AUTH_CHANNEL",
-    ""
+    "-1002302092974"
 ).strip()
 
 AUTH_CHANNEL = (
@@ -219,12 +219,12 @@ IS_SHORTLINK = is_enabled(
 
 SHORTLINK_URL = environ.get(
     "SHORTLINK_URL",
-    "mdiskshortner.link"
+    "shrtfly.com/st"
 )
 
 SHORTLINK_API = environ.get(
     "SHORTLINK_API",
-    "96a3c0e8ae1b1abd429906762e38a40d3f2ec56c"
+    "49dd28a82b218227e44728bbfc643f99"
 )
 
 
@@ -272,16 +272,7 @@ VERIFY_EXPIRE = int(
 
 # =========================================================
 # 📅 DAILY VERIFICATION SYSTEM
-# =========================================================
 
-# Number of files a normal/free user can unlock per
-# calendar day after completing daily verification.
-#
-# Example:
-#   DAILY_FREE_LIMIT = 5
-#
-# User verifies once for the day and can then receive
-# up to 5 file links.
 DAILY_FREE_LIMIT = int(
     environ.get(
         "DAILY_FREE_LIMIT",
@@ -325,9 +316,9 @@ VERIFICATION_CLEANUP_SECONDS = int(
 FSUB = is_enabled(
     environ.get(
         "FSUB",
-        "False"
+        "True"
     ),
-    False
+    True
 )
 
 ENABLE_LIMIT = is_enabled(
@@ -373,7 +364,7 @@ SLEEP_THRESHOLD = int(
 RATE_LIMIT_TIMEOUT = int(
     environ.get(
         "RATE_LIMIT_TIMEOUT",
-        "600"
+        "120"
     )
 )
 
@@ -396,7 +387,7 @@ MAX_FILES = int(
 BATCH_LIMIT = int(
     environ.get(
         "BATCH_LIMIT",
-        "60"
+        "10"
     )
 )
 
