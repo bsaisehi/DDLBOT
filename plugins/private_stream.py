@@ -29,7 +29,7 @@ async def private_receive_handler(c: Client, m: Message):
     if is_banned:
         await m.reply(
             "🚫 **You are banned from using this bot.**\n\n"
-            "🔄 **Contact admin if you think this is a mistake.**\n\n@VoidXDevs_Admin"
+            "🔄 **Contact admin if you think this is a mistake.**\n\n@VoidXAdmin_bot"
         )
         return
 
