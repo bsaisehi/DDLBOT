@@ -2,9 +2,6 @@ import asyncio
 import logging
 import aiohttp
 import traceback
-import random
-import string
-import urllib.parse
 from datetime import datetime, timedelta, date, time
 import pytz
 from database.users_db import db
@@ -40,7 +37,7 @@ async def ping_server():
                 timeout=aiohttp.ClientTimeout(total=10)
             ) as session:
                 async with session.get(URL) as resp:
-                    logging.info(f"Pinged server: {resp.status}")
+                    logger.info(f"Pinged server: {resp.status}")
 
         except asyncio.TimeoutError:
             logger.warning("Timeout: Could not ping server!")
@@ -94,9 +91,6 @@ def get_readable_time(seconds: int) -> str:
 
 
 def _extract_short_url(data):
-    """
-    Extract short URL from various shrtfly/shrtslug response formats.
-    """
     if not isinstance(data, dict):
         return None
 
@@ -105,28 +99,20 @@ def _extract_short_url(data):
 
     result = data.get("result")
 
-    if isinstance(result, dict):
-        for key in ("shorten_url", "shortenedUrl", "shortlink", "short_url", "url"):
-            value = result.get(key)
-            if value and isinstance(value, str):
-                return value
+    if not isinstance(result, dict):
+        return None
 
-    if isinstance(result, str):
-        if result.startswith("http"):
-            return result
+    short_url = result.get("shorten_url")
 
-    for key in ("shorten_url", "shortenedUrl", "shortlink", "short_url"):
-        value = data.get(key)
-        if value and isinstance(value, str):
-            return value
+    if short_url and isinstance(short_url, str):
+        short_url = short_url.strip()
+        if short_url.startswith("http"):
+            return short_url
 
     return None
 
 
 def _is_valid_short_url(url: str) -> bool:
-    """
-    Reject raw API URLs that leak the token.
-    """
     if not url or not isinstance(url, str):
         return False
     if not url.startswith("http"):
@@ -137,13 +123,14 @@ def _is_valid_short_url(url: str) -> bool:
         return False
     if "format=json" in url:
         return False
+    if "alias=" in url:
+        return False
+    if "telegram.me" in url or "t.me" in url:
+        return False
     return True
 
 
 async def _shorten_with_api(long_url, api, site):
-    """
-    Direct call to shrtfly.com / shrtslug.biz compatible endpoint.
-    """
     if not api or not site:
         logger.error("Shortener credentials missing")
         return None
@@ -153,11 +140,10 @@ async def _shorten_with_api(long_url, api, site):
         site = site.split("://", 1)[1]
 
     api_url = f"https://{site}/api"
-    encoded_url = urllib.parse.quote(long_url, safe="")
 
     params = {
         "api": api,
-        "url": encoded_url,
+        "url": long_url,
         "type": "1",
         "format": "json",
     }
@@ -168,6 +154,7 @@ async def _shorten_with_api(long_url, api, site):
         ) as session:
             async with session.get(api_url, params=params, ssl=False) as resp:
                 text = await resp.text()
+
                 try:
                     data = await resp.json(content_type=None)
                 except Exception:
@@ -177,10 +164,13 @@ async def _shorten_with_api(long_url, api, site):
                 short_url = _extract_short_url(data)
 
                 if short_url and _is_valid_short_url(short_url):
+                    logger.info(f"Shortened OK: {short_url}")
                     return short_url
 
-                logger.error(f"Shortener invalid/raw response: {data}")
+                logger.error(f"Shortener rejected response: {data}")
 
+    except asyncio.TimeoutError:
+        logger.error("Shortener timeout")
     except Exception as e:
         logger.error(f"Shortener exception: {e}")
 
@@ -188,9 +178,6 @@ async def _shorten_with_api(long_url, api, site):
 
 
 async def get_shortlink(link):
-    """
-    Legacy manual shortener used by older code paths.
-    """
     api = SHORTLINK_API
     site = SHORTLINK_URL
 
@@ -202,16 +189,11 @@ async def get_shortlink(link):
     if short_url:
         return short_url
 
-    logger.error("get_shortlink failed, returning original URL")
+    logger.error("get_shortlink failed")
     return link
 
 
 async def get_shortlink_av(url, is_second_shortener=False):
-    """
-    Primary shortener used by verification flow.
-    Returns a clean short URL like https://shrtslug.biz/95mHD
-    Falls back to the original URL if shortener fails.
-    """
     if is_second_shortener:
         api = SHORTLINK_API2
         site = SHORTLINK_WEBSITE2
@@ -224,7 +206,7 @@ async def get_shortlink_av(url, is_second_shortener=False):
     if short_url:
         return short_url
 
-    logger.error("get_shortlink_av failed, returning original URL")
+    logger.error("get_shortlink_av failed")
     return url
 
 
