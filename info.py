@@ -192,9 +192,9 @@ TUTORIAL_LINK_2 = environ.get(
 IS_VERIFY = is_enabled(
     environ.get(
         "IS_VERIFY",
-        "True"
+        "False"
     ),
-    True
+    False
 )
 
 
@@ -212,9 +212,9 @@ IS_VERIFY = is_enabled(
 IS_SHORTLINK = is_enabled(
     environ.get(
         "IS_SHORTLINK",
-        "True"
+        "False"
     ),
-    True
+    False
 )
 
 SHORTLINK_URL = environ.get(
