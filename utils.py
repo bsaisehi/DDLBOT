@@ -90,44 +90,171 @@ def get_readable_time(seconds: int) -> str:
     return ": ".join(time_list)
 
 
+SHORT_URL_KEYS = (
+    "shorten_url",
+    "shortenedUrl",
+    "shortened_url",
+    "shortlink",
+    "short_link",
+    "short_url",
+    "short",
+    "link",
+    "url",
+)
+
+
 def _extract_short_url(data):
+    """
+    Universal extractor for common URL shortener API responses.
+
+    Supported formats:
+      {"status":"success","result":{"shorten_url":"https://..."}}
+      {"status":"success","shortenedUrl":"https://..."}
+      {"status":"success","shortlink":"https://..."}
+      {"shortenedUrl":"https://..."}
+      {"short_url":"https://..."}
+      {"link":"https://..."}
+      {"url":"https://..."}
+      "https://..."  (plain text)
+    """
+    if isinstance(data, str):
+        stripped = data.strip()
+        if stripped.startswith("http"):
+            return stripped
+        return None
+
     if not isinstance(data, dict):
         return None
 
-    if data.get("status") != "success":
+    status = str(data.get("status", "")).lower()
+    if status and status not in ("success", "ok", "true", "1"):
         return None
 
     result = data.get("result")
 
-    if not isinstance(result, dict):
-        return None
+    candidates = []
 
-    short_url = result.get("shorten_url")
+    if isinstance(result, dict):
+        for key in SHORT_URL_KEYS:
+            value = result.get(key)
+            if isinstance(value, str):
+                candidates.append(value)
 
-    if short_url and isinstance(short_url, str):
-        short_url = short_url.strip()
-        if short_url.startswith("http"):
-            return short_url
+    elif isinstance(result, str) and result.startswith("http"):
+        candidates.append(result)
+
+    for key in SHORT_URL_KEYS:
+        value = data.get(key)
+        if isinstance(value, str):
+            candidates.append(value)
+
+    for candidate in candidates:
+        candidate = candidate.strip()
+        if _is_valid_short_url(candidate):
+            return candidate
 
     return None
+
+
+RAW_API_TOKENS = (
+    "/api?",
+    "/api/",
+    "/st?",
+    "/shortlink?",
+    "/shorten?",
+    "api=",
+    "&url=",
+    "?url=",
+    "format=json",
+    "alias=",
+)
 
 
 def _is_valid_short_url(url: str) -> bool:
     if not url or not isinstance(url, str):
         return False
+
+    url = url.strip()
+
     if not url.startswith("http"):
         return False
-    if "api=" in url:
+
+    lower = url.lower()
+
+    for token in RAW_API_TOKENS:
+        if token in lower:
+            return False
+
+    if "telegram.me" in lower or "t.me/" in lower:
         return False
-    if "&url=" in url:
-        return False
-    if "format=json" in url:
-        return False
-    if "alias=" in url:
-        return False
-    if "telegram.me" in url or "t.me" in url:
-        return False
+
     return True
+
+
+def _normalize_site(site: str) -> str:
+    site = site.strip().rstrip("/")
+    if site.startswith("http://") or site.startswith("https://"):
+        site = site.split("://", 1)[1]
+    return site
+
+
+def _build_endpoints(site: str):
+    site = _normalize_site(site)
+    return [
+        f"https://{site}/api",
+        f"https://{site}/st",
+        f"https://{site}/api/shorten",
+        f"https://{site}/shorten",
+    ]
+
+
+def _build_param_variants(api: str, long_url: str):
+    return [
+        {"api": api, "url": long_url, "type": "1", "format": "json"},
+        {"api": api, "url": long_url, "format": "json"},
+        {"api": api, "url": long_url},
+        {"api": api, "link": long_url, "format": "json"},
+        {"api": api, "link": long_url},
+        {"token": api, "url": long_url, "format": "json"},
+        {"token": api, "link": long_url, "format": "json"},
+        {"key": api, "url": long_url, "format": "json"},
+    ]
+
+
+async def _try_request(session, endpoint, params):
+    try:
+        async with session.get(
+            endpoint, params=params, ssl=False
+        ) as resp:
+            text = await resp.text()
+
+            data = None
+            try:
+                data = await resp.json(content_type=None)
+            except Exception:
+                stripped = text.strip()
+                if stripped.startswith("http"):
+                    data = stripped
+
+            short_url = _extract_short_url(data)
+
+            if short_url:
+                logger.info(
+                    f"Shortened via {endpoint} "
+                    f"params={list(params.keys())} → {short_url}"
+                )
+                return short_url
+
+            logger.debug(
+                f"No valid URL from {endpoint}: {str(data)[:150]}"
+            )
+
+    except asyncio.TimeoutError:
+        logger.debug(f"Timeout on {endpoint}")
+    except Exception as e:
+        logger.debug(f"Exception on {endpoint}: {e}")
+
+    return None
 
 
 async def _shorten_with_api(long_url, api, site):
@@ -135,45 +262,19 @@ async def _shorten_with_api(long_url, api, site):
         logger.error("Shortener credentials missing")
         return None
 
-    site = site.strip().rstrip("/")
-    if site.startswith("http://") or site.startswith("https://"):
-        site = site.split("://", 1)[1]
+    endpoints = _build_endpoints(site)
+    param_variants = _build_param_variants(api, long_url)
 
-    api_url = f"https://{site}/api"
+    timeout = aiohttp.ClientTimeout(total=10)
 
-    params = {
-        "api": api,
-        "url": long_url,
-        "type": "1",
-        "format": "json",
-    }
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        for endpoint in endpoints:
+            for params in param_variants:
+                result = await _try_request(session, endpoint, params)
+                if result:
+                    return result
 
-    try:
-        async with aiohttp.ClientSession(
-            timeout=aiohttp.ClientTimeout(total=15)
-        ) as session:
-            async with session.get(api_url, params=params, ssl=False) as resp:
-                text = await resp.text()
-
-                try:
-                    data = await resp.json(content_type=None)
-                except Exception:
-                    logger.error(f"Shortener non-JSON response: {text[:200]}")
-                    return None
-
-                short_url = _extract_short_url(data)
-
-                if short_url and _is_valid_short_url(short_url):
-                    logger.info(f"Shortened OK: {short_url}")
-                    return short_url
-
-                logger.error(f"Shortener rejected response: {data}")
-
-    except asyncio.TimeoutError:
-        logger.error("Shortener timeout")
-    except Exception as e:
-        logger.error(f"Shortener exception: {e}")
-
+    logger.error(f"All shortener attempts failed for site={site}")
     return None
 
 
