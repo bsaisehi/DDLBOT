@@ -398,7 +398,7 @@ BATCH_LIMIT = int(
 
 QR_CODE = environ.get(
     "QR_CODE",
-    "https://graph.org/file/6afb4093d5ec5c4176979.jpg"
+    "https://i.ibb.co/Vpjb04VB/photo-6136629477480534249-y.jpg"
 )
 
 VERIFY_IMG = environ.get(
