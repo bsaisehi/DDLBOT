@@ -219,7 +219,7 @@ IS_SHORTLINK = is_enabled(
 
 SHORTLINK_URL = environ.get(
     "SHORTLINK_URL",
-    "shrtfly.com/st"
+    "shrtfly.com"
 )
 
 SHORTLINK_API = environ.get(
